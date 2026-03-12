@@ -1,0 +1,155 @@
+{
+  "_": "==========================================================================",
+  "__": "  PostgreSQL Backup & Restore Tool  -  config.json",
+  "___": "  Keys starting with _ are comments and are ignored by the loader.",
+  "____": "==========================================================================",
+
+
+  "_connection": "---------- SERVER CONNECTION ----------",
+  "Host":     "localhost",
+  "Port":     5432,
+  "Username": "postgres",
+  "Password": "P@ssw0rd",
+  "Database": "postgres",
+
+
+  "_ssl": "SSL: set UseSSL=true and SSLMode to require/verify-ca/verify-full for remote servers",
+  "UseSSL":  false,
+  "SSLMode": "prefer",
+
+
+  "_auth": "---------- AUTHENTICATION ----------",
+  "_auth1": "Set UsePgPass=true to read credentials from %APPDATA%\\postgresql\\pgpass.conf instead of Password above",
+  "UsePgPass":               false,
+  "PgPassPath":              "",
+
+  "_auth2": "Set UseEnvironmentVariables=true to read PGHOST / PGPORT / PGUSER / PGPASSWORD from the environment",
+  "UseEnvironmentVariables": false,
+
+
+  "_paths": "---------- PATHS ----------",
+  "_paths1": "BackupPath = folder scanned for restore.  BackupDestinationPath = folder backups are written to.",
+  "BackupPath":                  "BackupsDestination",
+  "BackupDestinationPath":       "BackupsDestination",
+
+  "_paths2": "TempRestorePath: optional staging folder used to copy files before operating on them.",
+  "_paths3": "  Leave empty (recommended) to read/write backup files directly - no staging copy is made.",
+  "_paths4": "  Set to a path only when you specifically need to isolate working files from the source/destination.",
+  "TempRestorePath":             "",
+  "DeleteTempFilesAfterRestore": true,
+
+
+  "_format": "---------- BACKUP FORMAT ----------",
+  "_format1": "BackupFormat: custom (recommended) | tar | directory | plain",
+  "_format2": "  custom    = compressed binary, single file, supports parallel restore",
+  "_format3": "  tar       = uncompressed binary archive",
+  "_format4": "  directory = many files, best for very large DBs (100 GB+)",
+  "_format5": "  plain     = plain SQL text, human-readable, slowest",
+  "BackupFormat":     "custom",
+
+  "_compress": "CompressionLevel 0-9: 0=none/fastest, 9=max compression/slowest (custom and directory only)",
+  "CompressionLevel": 0,
+
+  "_jobs": "Jobs: parallel workers for backup/restore (PostgreSQL 9.3+, custom and directory formats only)",
+  "Jobs":             1,
+
+
+  "_naming": "---------- BACKUP FILE NAMING ----------",
+  "_naming1": "IncludeTimestampInBackup: true  => MyDB-20260216-143052.backup",
+  "_naming2": "                          false => MyDB.backup  (overwrites previous backup!)",
+  "IncludeTimestampInBackup": true,
+
+  "_naming3": "BackupFileExtension: override the file extension written to disk.",
+  "_naming4": "  Leave empty to use the format default: custom->.backup  plain->.sql  tar->.tar",
+  "_naming5": "  Restore ALWAYS auto-detects real format from file header, so extension is cosmetic only.",
+  "_naming6": "  Examples: \".backup\"  \".dump\"  \".sql\"  \"\" (empty = format default)",
+  "BackupFileExtension": ".sql",
+
+
+  "_restore": "---------- RESTORE BEHAVIOUR ----------",
+  "_restore1": "CreateDatabase: true  = pg_restore creates the DB itself (recommended)",
+  "_restore2": "               false = target DB must already exist before restore runs",
+  "CreateDatabase": true,
+
+  "_restore3": "Clean: true = DROP objects before recreating them (recommended for a clean restore)",
+  "Clean":          true,
+
+  "_restore4": "IfExists: true = use DROP ... IF EXISTS so restore is safe even if the DB never existed (always keep true)",
+  "IfExists":       true,
+
+  "_restore5": "NoOwner / NoPrivileges: useful when restoring to a different server where original owners don't exist",
+  "NoOwner":        false,
+  "NoPrivileges":   false,
+
+
+  "_content": "---------- CONTENT OPTIONS ----------",
+  "_content1": "DataOnly / SchemaOnly are mutually exclusive - only one can be true at a time",
+  "DataOnly":   false,
+  "SchemaOnly": false,
+
+
+  "_objects": "---------- OBJECT FILTERING ----------",
+  "IncludeExtensions":   true,
+  "IncludeLargeObjects": true,
+  "ExcludeTableData":    false,
+
+  "_objects1": "ExcludeTables: list of tables to skip entirely, e.g. [\"logs\", \"public.cache\"]",
+  "ExcludeTables":  [],
+
+  "_objects2": "ExcludeSchemas: schemas to skip.  information_schema is always safe to exclude.",
+  "ExcludeSchemas": ["information_schema"],
+
+  "_objects3": "IncludeSchemas: whitelist - if non-empty only these schemas are backed up/restored",
+  "IncludeSchemas": [],
+
+
+  "_perf": "---------- PERFORMANCE & SAFETY ----------",
+  "_perf1": "StatementTimeout: max seconds for any single SQL statement, 0 = unlimited",
+  "StatementTimeout":  0,
+
+  "_perf2": "SingleTransaction: wrap entire restore in one transaction (all-or-nothing).",
+  "_perf3": "  Cannot be combined with CreateDatabase=true or Jobs>1",
+  "SingleTransaction": false,
+  "NoTablespaces":     false,
+
+  "_verbose": "Verbose: print every pg_dump/pg_restore command to the log (useful for debugging)",
+  "Verbose":           false,
+
+
+  "_postRestore": "---------- POST-RESTORE MAINTENANCE ----------",
+  "_postRestore1": "AnalyzeAfterRestore: update query-planner statistics (recommended, usually fast)",
+  "AnalyzeAfterRestore": true,
+
+  "_postRestore2": "VacuumAfterRestore:  reclaim dead-tuple storage (slower, rarely needed after a clean restore)",
+  "VacuumAfterRestore":  false,
+
+  "_postRestore3": "ReindexAfterRestore: rebuild all indexes (slow, only needed after upgrades or corruption)",
+  "ReindexAfterRestore": false,
+
+
+  "_version": "---------- VERSION COMPATIBILITY ----------",
+  "_version1": "Leave PostgresVersion empty for auto-detection.  Min/MaxSupportedVersion guard against surprises.",
+  "PostgresVersion":     "",
+  "MinSupportedVersion": 9,
+  "MaxSupportedVersion": 99,
+
+
+  "_logging": "---------- LOGGING & DISK ----------",
+  "_logging1": "LogsPath: relative (to script) or absolute path where .csv log files are written",
+  "LogsPath":           "Logs",
+
+  "_logging2": "MinimumFreeSpaceGB: operation refuses to run if free space on the destination drive is below this",
+  "MinimumFreeSpaceGB": 10,
+
+
+  "_advanced": "---------- ADVANCED ----------",
+  "_advanced1": "DisableTriggers: suppress trigger execution during restore (use with care - may break constraints)",
+  "DisableTriggers":   false,
+
+  "_advanced2": "OnErrorStop: abort immediately on the first error (recommended for reliable restores)",
+  "OnErrorStop":       true,
+
+  "_advanced3": "MaxRetries / RetryDelaySeconds: how many times to retry a failed operation and how long to wait",
+  "MaxRetries":        3,
+  "RetryDelaySeconds": 5
+}
